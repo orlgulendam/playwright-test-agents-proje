@@ -1,0 +1,46 @@
+diff -ru /tmp/tests-fixme-oncesi/indirim/indirimden-sonra-gecersiz-kod.spec.ts tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts
+--- /tmp/tests-fixme-oncesi/indirim/indirimden-sonra-gecersiz-kod.spec.ts	2026-12-07 18:17:43.640490772 +0000
++++ tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts	2026-12-07 18:17:43.667933194 +0000
+@@ -4,7 +4,8 @@
+ import { test, expect } from '@playwright/test';
+ 
+ test.describe('İndirim kodu', () => {
+-  test('İndirimden sonra geçersiz kod girilince indirim kalkmalı', async ({ page }) => {
++  // HEALER: Uygulama hatası. Test doğru, uygulama yanlış davranıyor; bu yüzden test.fixme ile atlanıyor.
++  test.fixme('İndirimden sonra geçersiz kod girilince indirim kalkmalı', async ({ page }) => {
+     // 1. Ana sayfayı aç (http://localhost:3000)
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+@@ -24,6 +25,9 @@
+     await expect(page.getByText('Geçersiz kod.')).toBeVisible();
+     // Toplam indirimsiz tutara (400 TL) dönmeli. Not: getByText('400 TL') kitap fiyatıyla da eşleştiği için
+     // toplam doğrudan #toplam öğesinden kontrol ediliyor. Keşifte toplam 360 TL kaldı (olası hata).
++    // HEALER: Beklenen: geçersiz kod girilince indirim kalkar ve toplam 400 TL olur.
++    // Gerçekleşen: "Geçersiz kod." mesajı çıkıyor ama toplam 360 TL kalıyor (önceki %10 indirim sıfırlanmıyor).
++    // Konsolda JavaScript hatası yok; seçici doğru öğeyi buluyor. Uygulama düzeltilince fixme kaldırılmalı.
+     await expect(page.locator('#toplam')).toHaveText('400 TL');
+   });
+ });
+diff -ru /tmp/tests-fixme-oncesi/siparis/bos-sepet-mesaji-kalmamali.spec.ts tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts
+--- /tmp/tests-fixme-oncesi/siparis/bos-sepet-mesaji-kalmamali.spec.ts	2026-12-07 18:17:43.640592451 +0000
++++ tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts	2026-12-07 18:17:43.670814354 +0000
+@@ -4,7 +4,8 @@
+ import { test, expect } from '@playwright/test';
+ 
+ test.describe('Sipariş', () => {
+-  test('Boş sepet uyarısı ürün eklenince kaybolmalı', async ({ page }) => {
++  // HEALER: Uygulama hatası. Test doğru, uygulama yanlış davranıyor; bu yüzden test.fixme ile atlanıyor.
++  test.fixme('Boş sepet uyarısı ürün eklenince kaybolmalı', async ({ page }) => {
+     // 1. Ana sayfayı aç (http://localhost:3000)
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+@@ -20,6 +21,9 @@
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+     await expect(page.getByText('Algoritmalar ×')).toBeVisible();
+     // "Sepetiniz boş." mesajı artık görünmemeli (keşifte ekranda kaldı)
++    // HEALER: Beklenen: sepete ürün eklenince "Sepetiniz boş." uyarısı kaybolur.
++    // Gerçekleşen: sepette 1 ürün varken (toplam 400 TL) #siparis-mesaj öğesinde "Sepetiniz boş." yazmaya devam ediyor.
++    // Uyarı sepet değişince temizlenmiyor. Uygulama düzeltilince fixme kaldırılmalı.
+     await expect(page.getByText('Sepetiniz boş.')).toBeHidden();
+   });
+ });

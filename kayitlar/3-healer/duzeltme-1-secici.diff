@@ -1,0 +1,198 @@
+diff -ru /tmp/tests-healer-oncesi/arama/kucuk-harfle-arama.spec.ts tests/arama/kucuk-harfle-arama.spec.ts
+--- /tmp/tests-healer-oncesi/arama/kucuk-harfle-arama.spec.ts	2026-12-07 18:16:43.089203199 +0000
++++ tests/arama/kucuk-harfle-arama.spec.ts	2026-12-07 18:16:43.102383892 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Kitap ara" kutusuna python yaz
+     await page.getByRole('searchbox', { name: 'Kitap ara' }).fill('python');
+diff -ru /tmp/tests-healer-oncesi/arama/sonucsuz-arama.spec.ts tests/arama/sonucsuz-arama.spec.ts
+--- /tmp/tests-healer-oncesi/arama/sonucsuz-arama.spec.ts	2026-12-07 18:16:43.089229931 +0000
++++ tests/arama/sonucsuz-arama.spec.ts	2026-12-07 18:16:43.102613987 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Kitap ara" kutusuna olmayan kitap yaz
+     await page.getByRole('searchbox', { name: 'Kitap ara' }).fill('olmayan kitap');
+diff -ru /tmp/tests-healer-oncesi/giris/dogru-bilgilerle-giris.spec.ts tests/giris/dogru-bilgilerle-giris.spec.ts
+--- /tmp/tests-healer-oncesi/giris/dogru-bilgilerle-giris.spec.ts	2026-12-07 18:16:43.089397634 +0000
++++ tests/giris/dogru-bilgilerle-giris.spec.ts	2026-12-07 18:16:43.102014978 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // Mağaza bölümünde 6 kitap listelenir
+     await expect(page.getByRole('button', { name: /sepete ekle/ })).toHaveCount(6);
+diff -ru /tmp/tests-healer-oncesi/giris/hatali-sifre.spec.ts tests/giris/hatali-sifre.spec.ts
+--- /tmp/tests-healer-oncesi/giris/hatali-sifre.spec.ts	2026-12-07 18:16:43.089361213 +0000
++++ tests/giris/hatali-sifre.spec.ts	2026-12-07 18:16:43.100923356 +0000
+@@ -9,11 +9,11 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına yanlis123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('yanlis123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('E-posta veya şifre hatalı')).toBeVisible();
+-    await expect(page.getByRole('button', { name: 'Giriş' })).toBeVisible();
++    await expect(page.getByRole('button', { name: 'Oturum aç' })).toBeVisible();
+     // Mağaza bölümü görünmez
+     await expect(page.getByRole('region', { name: 'Mağaza' })).toBeHidden();
+   });
+diff -ru /tmp/tests-healer-oncesi/indirim/gecerli-kod.spec.ts tests/indirim/gecerli-kod.spec.ts
+--- /tmp/tests-healer-oncesi/indirim/gecerli-kod.spec.ts	2026-12-07 18:16:43.089513355 +0000
++++ tests/indirim/gecerli-kod.spec.ts	2026-12-07 18:16:43.101479778 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar" ve "Web Testinin Temelleri" kitaplarını sepete ekle
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/indirim/gecersiz-kod.spec.ts tests/indirim/gecersiz-kod.spec.ts
+--- /tmp/tests-healer-oncesi/indirim/gecersiz-kod.spec.ts	2026-12-07 18:16:43.089540736 +0000
++++ tests/indirim/gecersiz-kod.spec.ts	2026-12-07 18:16:43.101236966 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar" kitabını sepete ekle
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/indirim/indirimden-sonra-gecersiz-kod.spec.ts tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts
+--- /tmp/tests-healer-oncesi/indirim/indirimden-sonra-gecersiz-kod.spec.ts	2026-12-07 18:16:43.089459453 +0000
++++ tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts	2026-12-07 18:16:43.099653931 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar" kitabını sepete ekle, OGRENCI10 kodunu uygula
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/indirim/kucuk-harfli-kod.spec.ts tests/indirim/kucuk-harfli-kod.spec.ts
+--- /tmp/tests-healer-oncesi/indirim/kucuk-harfli-kod.spec.ts	2026-12-07 18:16:43.089487326 +0000
++++ tests/indirim/kucuk-harfli-kod.spec.ts	2026-12-07 18:16:43.100645894 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar" kitabını sepete ekle
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/sepet/ayni-kitap-iki-kez.spec.ts tests/sepet/ayni-kitap-iki-kez.spec.ts
+--- /tmp/tests-healer-oncesi/sepet/ayni-kitap-iki-kez.spec.ts	2026-12-07 18:16:43.089299222 +0000
++++ tests/sepet/ayni-kitap-iki-kez.spec.ts	2026-12-07 18:16:43.101723980 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar sepete ekle" düğmesine iki kez tıkla
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/sepet/toplam-hesaplama.spec.ts tests/sepet/toplam-hesaplama.spec.ts
+--- /tmp/tests-healer-oncesi/sepet/toplam-hesaplama.spec.ts	2026-12-07 18:16:43.089274760 +0000
++++ tests/sepet/toplam-hesaplama.spec.ts	2026-12-07 18:16:43.100214916 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar sepete ekle" düğmesine tıkla
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/siparis/basarili-siparis.spec.ts tests/siparis/basarili-siparis.spec.ts
+--- /tmp/tests-healer-oncesi/siparis/basarili-siparis.spec.ts	2026-12-07 18:16:43.089690917 +0000
++++ tests/siparis/basarili-siparis.spec.ts	2026-12-07 18:16:43.099132419 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. "Algoritmalar" ve "Web Testinin Temelleri" kitaplarını sepete ekle, OGRENCI10 kodunu uygula
+     await page.getByRole('button', { name: 'Algoritmalar sepete ekle' }).click();
+diff -ru /tmp/tests-healer-oncesi/siparis/bos-sepet-mesaji-kalmamali.spec.ts tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts
+--- /tmp/tests-healer-oncesi/siparis/bos-sepet-mesaji-kalmamali.spec.ts	2026-12-07 18:16:43.089620374 +0000
++++ tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts	2026-12-07 18:16:43.098808473 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. Sepet boşken "Siparişi tamamla" düğmesine tıkla
+     await page.getByRole('button', { name: 'Siparişi tamamla' }).click();
+diff -ru /tmp/tests-healer-oncesi/siparis/bos-sepet.spec.ts tests/siparis/bos-sepet.spec.ts
+--- /tmp/tests-healer-oncesi/siparis/bos-sepet.spec.ts	2026-12-07 18:16:43.089660636 +0000
++++ tests/siparis/bos-sepet.spec.ts	2026-12-07 18:16:43.098077630 +0000
+@@ -9,9 +9,9 @@
+     await page.goto('http://localhost:3000/');
+     await expect(page.getByRole('heading', { name: 'Giriş yap' })).toBeVisible();
+     // 2. "E-posta" alanına ogrenci@kampus.edu, "Şifre" alanına playwright123 yaz ve "Giriş" düğmesine tıkla
+-    await page.getByRole('textbox', { name: 'E-posta' }).fill('ogrenci@kampus.edu');
++    await page.getByRole('textbox', { name: 'Okul e-postası' }).fill('ogrenci@kampus.edu');
+     await page.getByRole('textbox', { name: 'Şifre' }).fill('playwright123');
+-    await page.getByRole('button', { name: 'Giriş' }).click();
++    await page.getByRole('button', { name: 'Oturum aç' }).click();
+     await expect(page.getByText('Hoş geldin, öğrenci!')).toBeVisible();
+     // 3. Sepete hiçbir şey eklemeden "Siparişi tamamla" düğmesine tıkla
+     await page.getByRole('button', { name: 'Siparişi tamamla' }).click();

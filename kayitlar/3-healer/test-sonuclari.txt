@@ -1,0 +1,20 @@
+
+Running 14 tests using 2 workers
+
+  ✓   1 [chromium] › tests/arama/sonucsuz-arama.spec.ts:7:3 › Kitap arama › Sonuç vermeyen arama ve aramayı temizleme (373ms)
+  ✓   2 [chromium] › tests/arama/kucuk-harfle-arama.spec.ts:7:3 › Kitap arama › Küçük harfle arama sonucu filtreler (354ms)
+  ✓   3 [chromium] › tests/giris/dogru-bilgilerle-giris.spec.ts:7:3 › Giriş › Doğru bilgilerle giriş (295ms)
+  ✓   4 [chromium] › tests/giris/hatali-sifre.spec.ts:7:3 › Giriş › Hatalı şifre ile giriş (283ms)
+  ✓   5 [chromium] › tests/indirim/gecerli-kod.spec.ts:7:3 › İndirim kodu › Geçerli kod %10 indirim uygular (408ms)
+  -   7 [chromium] › tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts:8:8 › İndirim kodu › İndirimden sonra geçersiz kod girilince indirim kalkmalı
+  ✓   6 [chromium] › tests/indirim/gecersiz-kod.spec.ts:7:3 › İndirim kodu › Geçersiz kod toplamı değiştirmez (363ms)
+  ✓   9 [chromium] › tests/seed.spec.ts:6:1 › seed (182ms)
+  ✓   8 [chromium] › tests/indirim/kucuk-harfli-kod.spec.ts:7:3 › İndirim kodu › Kod küçük harfle yazılsa da kabul edilir (391ms)
+  ✓  10 [chromium] › tests/sepet/ayni-kitap-iki-kez.spec.ts:7:3 › Sepet › Aynı kitap iki kez eklenince adet artar (341ms)
+  ✓  11 [chromium] › tests/sepet/toplam-hesaplama.spec.ts:7:3 › Sepet › Farklı kitaplar eklenince toplam doğru hesaplanır (359ms)
+  -  13 [chromium] › tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts:8:8 › Sipariş › Boş sepet uyarısı ürün eklenince kaybolmalı
+  ✓  12 [chromium] › tests/siparis/basarili-siparis.spec.ts:7:3 › Sipariş › İndirimli sipariş başarıyla tamamlanır (453ms)
+  ✓  14 [chromium] › tests/siparis/bos-sepet.spec.ts:7:3 › Sipariş › Boş sepetle sipariş verilemez (283ms)
+
+  2 skipped
+  12 passed (3.0s)

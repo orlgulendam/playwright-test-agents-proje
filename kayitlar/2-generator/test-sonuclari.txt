@@ -1,0 +1,59 @@
+Running 14 tests using 2 workers
+  ✓   1 [chromium] › tests/arama/kucuk-harfle-arama.spec.ts:7:3 › Kitap arama › Küçük harfle arama sonucu filtreler (374ms)
+  ✓   2 [chromium] › tests/arama/sonucsuz-arama.spec.ts:7:3 › Kitap arama › Sonuç vermeyen arama ve aramayı temizleme (358ms)
+  ✓   4 [chromium] › tests/giris/hatali-sifre.spec.ts:7:3 › Giriş › Hatalı şifre ile giriş (222ms)
+  ✓   3 [chromium] › tests/giris/dogru-bilgilerle-giris.spec.ts:7:3 › Giriş › Doğru bilgilerle giriş (306ms)
+  ✓   5 [chromium] › tests/indirim/gecerli-kod.spec.ts:7:3 › İndirim kodu › Geçerli kod %10 indirim uygular (375ms)
+  ✓   6 [chromium] › tests/indirim/gecersiz-kod.spec.ts:7:3 › İndirim kodu › Geçersiz kod toplamı değiştirmez (375ms)
+  ✓   8 [chromium] › tests/indirim/kucuk-harfli-kod.spec.ts:7:3 › İndirim kodu › Kod küçük harfle yazılsa da kabul edilir (359ms)
+  ✓   9 [chromium] › tests/seed.spec.ts:6:1 › seed (133ms)
+  ✓  10 [chromium] › tests/sepet/ayni-kitap-iki-kez.spec.ts:7:3 › Sepet › Aynı kitap iki kez eklenince adet artar (280ms)
+  ✓  11 [chromium] › tests/sepet/toplam-hesaplama.spec.ts:7:3 › Sepet › Farklı kitaplar eklenince toplam doğru hesaplanır (287ms)
+  ✓  12 [chromium] › tests/siparis/basarili-siparis.spec.ts:7:3 › Sipariş › İndirimli sipariş başarıyla tamamlanır (370ms)
+  ✘   7 [chromium] › tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts:7:3 › İndirim kodu › İndirimden sonra geçersiz kod girilince indirim kalkmalı (5.4s)
+  ✓  14 [chromium] › tests/siparis/bos-sepet.spec.ts:7:3 › Sipariş › Boş sepetle sipariş verilemez (307ms)
+  ✘  13 [chromium] › tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts:7:3 › Sipariş › Boş sepet uyarısı ürün eklenince kaybolmalı (5.3s)
+  1) [chromium] › tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts:7:3 › İndirim kodu › İndirimden sonra geçersiz kod girilince indirim kalkmalı 
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  locator('#toplam')
+    Expected: "400 TL"
+    Received: "360 TL"
+    Timeout:  5000ms
+    Call log:
+      - Expect "toHaveText" locator('#toplam') with timeout 5000ms
+      - waiting for locator('#toplam')
+        14 × locator resolved to <strong id="toplam">360 TL</strong>
+           - unexpected value "360 TL"
+      25 |     // Toplam indirimsiz tutara (400 TL) dönmeli. Not: getByText('400 TL') kitap fiyatıyla da eşleştiği için
+      26 |     // toplam doğrudan #toplam öğesinden kontrol ediliyor. Keşifte toplam 360 TL kaldı (olası hata).
+    > 27 |     await expect(page.locator('#toplam')).toHaveText('400 TL');
+         |                                           ^
+      28 |   });
+      29 | });
+      30 |
+        at /tmp/kk/tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts:27:43
+    Error Context: test-results/indirim-indirimden-sonra-g-1316b--girilince-indirim-kalkmalı-chromium/error-context.md
+  2) [chromium] › tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts:7:3 › Sipariş › Boş sepet uyarısı ürün eklenince kaybolmalı 
+    Error: expect(locator).toBeHidden() failed
+    Locator:  getByText('Sepetiniz boş.')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+    Call log:
+      - Expect "toBeHidden" getByText('Sepetiniz boş.') with timeout 5000ms
+      - waiting for getByText('Sepetiniz boş.')
+        14 × locator resolved to <p role="status" id="siparis-mesaj">Sepetiniz boş.</p>
+           - unexpected value "visible"
+      21 |     await expect(page.getByText('Algoritmalar ×')).toBeVisible();
+      22 |     // "Sepetiniz boş." mesajı artık görünmemeli (keşifte ekranda kaldı)
+    > 23 |     await expect(page.getByText('Sepetiniz boş.')).toBeHidden();
+         |                                                    ^
+      24 |   });
+      25 | });
+      26 |
+        at /tmp/kk/tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts:23:52
+    Error Context: test-results/siparis-bos-sepet-mesaji-k-f711c-ı-ürün-eklenince-kaybolmalı-chromium/error-context.md
+  2 failed
+    [chromium] › tests/indirim/indirimden-sonra-gecersiz-kod.spec.ts:7:3 › İndirim kodu › İndirimden sonra geçersiz kod girilince indirim kalkmalı 
+    [chromium] › tests/siparis/bos-sepet-mesaji-kalmamali.spec.ts:7:3 › Sipariş › Boş sepet uyarısı ürün eklenince kaybolmalı 
+  12 passed (8.7s)

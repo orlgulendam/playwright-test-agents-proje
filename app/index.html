@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kampüs Kitapçısı</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1d2433; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .card { border: 1px solid #d6dbe4; border-radius: 10px; padding: 1rem; }
+  .card h3 { margin: 0 0 .25rem; font-size: 1rem; }
+  button { background: #2b5fd9; color: #fff; border: 0; border-radius: 6px; padding: .45rem .8rem; cursor: pointer; }
+  button.secondary { background: #e7ebf3; color: #1d2433; }
+  input { padding: .45rem; border: 1px solid #b9c1cf; border-radius: 6px; }
+  #sepet { margin-top: 1.5rem; border-top: 2px solid #1d2433; padding-top: 1rem; }
+  .hata { color: #b3261e; }
+  .basari { color: #1b7f3b; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kampüs Kitapçısı</h1>
+  <span id="kullanici" aria-live="polite"></span>
+</header>
+
+<!-- 1) Giriş formu -->
+<section id="giris" aria-label="Giriş">
+  <h2>Giriş yap</h2>
+  <form id="giris-formu">
+    <label>E-posta <input type="email" name="eposta" required></label>
+    <label>Şifre <input type="password" name="sifre" required></label>
+    <button type="submit">Giriş</button>
+  </form>
+  <p id="giris-hata" class="hata" role="alert"></p>
+  <p><small>Deneme hesabı: ogrenci@kampus.edu / playwright123</small></p>
+</section>
+
+<!-- 2) Mağaza -->
+<section id="magaza" aria-label="Mağaza" hidden>
+  <label>Kitap ara <input type="search" id="arama" placeholder="Başlık yazın"></label>
+  <div class="grid" id="urunler"></div>
+
+  <section id="sepet" aria-label="Sepet">
+    <h2>Sepet</h2>
+    <ul id="sepet-listesi"></ul>
+    <p>Toplam: <strong id="toplam">0 TL</strong></p>
+    <label>İndirim kodu <input id="kupon" placeholder="Kod"></label>
+    <button class="secondary" id="kupon-uygula">Kodu uygula</button>
+    <p id="kupon-mesaj" role="status"></p>
+    <button id="siparis">Siparişi tamamla</button>
+    <p id="siparis-mesaj" role="status"></p>
+  </section>
+</section>
+
+<script>
+const KITAPLAR = [
+  { id: 1, ad: "Yapay Zekaya Giriş", fiyat: 320 },
+  { id: 2, ad: "Web Testinin Temelleri", fiyat: 250 },
+  { id: 3, ad: "Python ile Otomasyon", fiyat: 280 },
+  { id: 4, ad: "Algoritmalar", fiyat: 400 },
+  { id: 5, ad: "Veri Bilimi El Kitabı", fiyat: 360 },
+  { id: 6, ad: "Tarayıcılar Nasıl Çalışır", fiyat: 210 },
+];
+const sepet = new Map();
+let indirim = 0;
+
+const $ = (s) => document.querySelector(s);
+
+$("#giris-formu").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (f.get("eposta") === "ogrenci@kampus.edu" && f.get("sifre") === "playwright123") {
+    $("#giris").hidden = true;
+    $("#magaza").hidden = false;
+    $("#kullanici").textContent = "Hoş geldin, öğrenci!";
+    urunleriCiz("");
+  } else {
+    $("#giris-hata").textContent = "E-posta veya şifre hatalı.";
+  }
+});
+
+function urunleriCiz(filtre) {
+  const kutu = $("#urunler");
+  kutu.innerHTML = "";
+  KITAPLAR.filter(k => k.ad.toLocaleLowerCase("tr").includes(filtre.toLocaleLowerCase("tr")))
+    .forEach(k => {
+      const kart = document.createElement("article");
+      kart.className = "card";
+      kart.innerHTML = `<h3>${k.ad}</h3><p>${k.fiyat} TL</p>`;
+      const b = document.createElement("button");
+      b.textContent = "Sepete ekle";
+      b.setAttribute("aria-label", `${k.ad} sepete ekle`);
+      b.onclick = () => { sepet.set(k.id, (sepet.get(k.id) || 0) + 1); sepetiCiz(); };
+      kart.appendChild(b);
+      kutu.appendChild(kart);
+    });
+}
+$("#arama").addEventListener("input", (e) => urunleriCiz(e.target.value));
+
+function sepetiCiz() {
+  const ul = $("#sepet-listesi");
+  ul.innerHTML = "";
+  let toplam = 0;
+  for (const [id, adet] of sepet) {
+    const k = KITAPLAR.find(x => x.id === id);
+    toplam += k.fiyat * adet;
+    const li = document.createElement("li");
+    li.textContent = `${k.ad} × ${adet}`;
+    ul.appendChild(li);
+  }
+  toplam = Math.round(toplam * (1 - indirim));
+  $("#toplam").textContent = `${toplam} TL`;
+}
+
+$("#kupon-uygula").addEventListener("click", () => {
+  if ($("#kupon").value.trim().toUpperCase() === "OGRENCI10") {
+    indirim = 0.10;
+    $("#kupon-mesaj").textContent = "%10 öğrenci indirimi uygulandı.";
+  } else {
+    $("#kupon-mesaj").textContent = "Geçersiz kod.";
+  }
+  sepetiCiz();
+});
+
+$("#siparis").addEventListener("click", () => {
+  if (sepet.size === 0) { $("#siparis-mesaj").textContent = "Sepetiniz boş."; return; }
+  $("#siparis-mesaj").className = "basari";
+  $("#siparis-mesaj").textContent = `Siparişiniz alındı! Ödenecek tutar: ${$("#toplam").textContent}`;
+});
+</script>
+</body>
+</html>
